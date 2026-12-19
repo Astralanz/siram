@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sprout Sense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>const t = localStorage.getItem('ss-theme') || (matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark'); document.documentElement.dataset.theme = t</script>
+    <style>
+        :root {
+            --bg: #060b08;
+            --card: #0e1812;
+            --line: #1c2d23;
+            --ink: #e8f5ec;
+            --mut: #8aa596;
+            --acc: #34d17a;
+            --good: #34d17a;
+            --warn: #f5c542;
+            --bad: #f2564d;
+            --pad: clamp(16px, 3vw, 40px)
+        }
+
+        :root[data-theme=light] {
+            --bg: #f3f9f5;
+            --card: #fff;
+            --line: #dcebe1;
+            --ink: #0f2a1b;
+            --mut: #5d7a6a;
+            --acc: #16a34a;
+            --good: #16a34a;
+            --warn: #d9a406;
+            --bad: #dc3b32
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 15px/1.55 Poppins, system-ui, sans-serif
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: color-mix(in srgb, var(--bg) 85%, transparent);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .bar {
+            max-width: 1600px;
+            margin: auto;
+            padding: 10px var(--pad);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-right: auto
+        }
+
+        .brand svg {
+            width: 28px;
+            height: 28px
+        }
+
+        nav {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto
+        }
+
+        nav a {
+            padding: 7px 14px;
+            border-radius: 999px;
+            color: var(--mut);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: .9rem;
+            white-space: nowrap
+        }
+
+        nav a.on {
+            background: var(--acc);
+            color: #04130a
+        }
+
+        button {
+            font: 500 .88rem Poppins, sans-serif;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink);
+            border-radius: 10px;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: .15s
+        }
+
+        button:hover,
+        button.on {
+            background: var(--acc);
+            color: #04130a;
+            border-color: var(--acc)
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--acc);
+            outline-offset: 2px
+        }
+
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        button:disabled:hover {
+            background: var(--card);
+            color: var(--ink);
+            border-color: var(--line)
+        }
+
+        button.pri {
+            background: var(--acc);
+            color: #04130a;
+            border-color: var(--acc)
+        }
+
+        button.pri:disabled:hover {
+            background: var(--acc);
+            color: #04130a;
+            border-color: var(--acc)
+        }
+
+        .ic {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 999px
+        }
+
+        .ic svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        :root[data-theme=dark] .sun {
+            display: none
+        }
+
+        :root[data-theme=light] .moon {
+            display: none
+        }
+
+        main {
+            max-width: 1600px;
+            margin: auto;
+            padding: 24px var(--pad) 60px
+        }
+
+        .tab {
+            display: none;
+            gap: 18px;
+            flex-direction: column
+        }
+
+        .tab.on {
+            display: flex
+        }
+
+        h2 {
+            margin: 8px 0 0;
+            font-size: 1.3rem
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr))
+        }
+
+        .grid.two {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--mut);
+            font-weight: 500
+        }
+
+        .pill {
+            font-size: .75rem;
+            font-weight: 600;
+            padding: 3px 11px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--c) 16%, transparent);
+            color: var(--c)
+        }
+
+        .good {
+            --c: var(--good)
+        }
+
+        .warn {
+            --c: var(--warn)
+        }
+
+        .bad {
+            --c: var(--bad)
+        }
+
+        .val b {
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.1
+        }
+
+        .val small {
+            font-size: 1rem;
+            color: var(--mut);
+            margin-left: 4px
+        }
+
+        canvas {
+            width: 100%;
+            height: 190px;
+            display: block;
+            margin: 8px 0
+        }
+
+        .big canvas {
+            height: 320px
+        }
+
+        .st {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: var(--mut);
+            font-size: .82rem;
+            margin-bottom: 12px
+        }
+
+        .st b {
+            color: var(--ink);
+            font-weight: 600
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            border-color: color-mix(in srgb, var(--c) 45%, var(--line))
+        }
+
+        .ring {
+            position: relative;
+            width: 150px;
+            height: 150px
+        }
+
+        .ring svg {
+            transform: rotate(-90deg)
+        }
+
+        .ring div {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.9rem;
+            line-height: 1.1
+        }
+
+        .ring small {
+            display: block;
+            font-size: .7rem;
+            color: var(--mut);
+            font-weight: 400
+        }
+
+        .hero h2 {
+            margin: 0 0 4px
+        }
+
+        .mut {
+            color: var(--mut)
+        }
+
+        .chips {
+            margin-left: auto;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .chip {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px 18px;
+            min-width: 130px;
+            background: color-mix(in srgb, var(--bg) 55%, transparent)
+        }
+
+        .chip span {
+            display: block;
+            font-size: .78rem;
+            color: var(--mut)
+        }
+
+        .chip b {
+            font-size: 1.25rem;
+            font-weight: 600
+        }
+
+        .ctl {
+            display: flex;
+            flex-direction: column;
+            gap: 16px
+        }
+
+        .ctl .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .ctl .head b {
+            font-size: 1.4rem;
+            display: block
+        }
+
+        .ctl .row {
+            margin-top: 0
+        }
+
+        .ctl hr {
+            border: 0;
+            border-top: 1px solid var(--line);
+            width: 100%;
+            margin: 0
+        }
+
+        .ctl .sec {
+            color: var(--mut);
+            font-weight: 500
+        }
+
+        .ctl .hint {
+            color: var(--mut);
+            font-size: .85rem;
+            margin: 0
+        }
+
+        .seg {
+            display: inline-flex;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden
+        }
+
+        .seg button {
+            border: 0;
+            border-radius: 0
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: end;
+            margin-top: 12px
+        }
+
+        label {
+            display: grid;
+            font-size: .8rem;
+            color: var(--mut);
+            gap: 4px
+        }
+
+        input {
+            width: 150px;
+            font: inherit;
+            padding: 8px 10px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--ink)
+        }
+
+        input:disabled {
+            opacity: .4
+        }
+
+        .dev {
+            display: grid;
+            grid-template-columns: 1.2fr 1.6fr 1.3fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 13px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .dev:first-of-type {
+            border-top: 0
+        }
+
+        .dev b {
+            font-weight: 600
+        }
+
+        .dev span {
+            color: var(--mut);
+            font-size: .87rem
+        }
+
+        ul {
+            padding-left: 18px;
+            margin: 8px 0 0;
+            color: var(--mut);
+            font-size: .88rem
+        }
+
+        .lg {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: .85rem;
+            margin-top: 6px
+        }
+
+        .lg i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+            background: var(--c)
+        }
+
+        .logl {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 300px;
+            overflow: auto
+        }
+
+        .logl li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 9px 0;
+            border-top: 1px solid var(--line);
+            color: var(--ink);
+            font-size: .9rem
+        }
+
+        .logl li:first-child {
+            border-top: 0
+        }
+
+        .logl .t {
+            color: var(--mut);
+            font-variant-numeric: tabular-nums;
+            min-width: 62px
+        }
+
+        .logl .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--c, var(--mut));
+            flex: none;
+            margin-top: 8px
+        }
+
+        @media(max-width:700px) {
+            .dev {
+                grid-template-columns: 1fr auto
+            }
+
+            .dev span:nth-child(3) {
+                display: none
+            }
+
+            .chips {
+                margin-left: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="bar">
+            <div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="var(--acc)" stroke-width="2.4"
+                    stroke-linecap="round">
+                    <path d="M16 29V15" />
+                    <path d="M16 17c0-6 4-9 10-9 0 6-4 9-10 9z" />
+                    <path d="M16 21c0-4-3-7-8-7 0 4 3 7 8 7z" />
+                </svg>Sprout Sense</div>
+            <nav><a href="#dashboard">Dashboard</a><a href="#tanah">Tanah</a><a href="#udara">Udara</a></nav>
+            <button id="th" class="ic" aria-label="Ganti tema" title="Ganti tema">
+                <svg class="moon" viewBox="0 0 24 24">
+                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+                <svg class="sun" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path
+                        d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </svg>
+            </button>
+        </div>
+    </header>
+    <main>
+        {% macro mc(k,n,u,go,big) %}<article class="card m {{'big' if big}}" data-k="{{k}}">
+            <div class="top"><span>{{n}}</span><i class="pill"></i></div>
+            <div class="val"><b>--</b><small>{{u}}</small></div><canvas></canvas>
+            <div class="st"></div>{% if go %}<button data-go="{{go}}">Lihat detail</button>{% endif %}
+        </article>{% endmacro %}
+
+        <section class="tab" id="dashboard">
+            <div class="card hero" id="hero">
+                <div class="ring"><svg width="150" height="150">
+                        <circle cx="75" cy="75" r="64" fill="none" stroke="var(--line)" stroke-width="12" />
+                        <circle id="rg" cx="75" cy="75" r="64" fill="none" stroke="var(--c)" stroke-width="12"
+                            stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="402.1"
+                            style="transition:.8s" />
+                    </svg>
+                    <div><span><span id="rv">--</span>%<small>tanah</small></span></div>
+                </div>
+                <div>
+                    <h2 id="ov">Memuat data</h2>
+                    <p class="mut" id="sub" style="margin:0"></p>
+                </div>
+                <div class="chips">
+                    <div class="chip"><span>Suhu udara</span><b id="cT">--</b></div>
+                    <div class="chip"><span>Kelembapan udara</span><b id="cH">--</b></div>
+                    <div class="chip"><span>Mode</span><b id="cM">--</b></div>
+                </div>
+            </div>
+
+            <div class="grid">{{ mc('soil','Kelembapan tanah','%','tanah') }}{{ mc('temp','Suhu udara','°C','udara')
+                }}{{ mc('hum','Kelembapan udara','%','udara') }}</div>
+
+            <div class="grid two">
+                <div class="card ctl" id="pumpcard">
+                    <div class="head">
+                        <div><span class="mut">Pompa air</span><b id="pp">--</b><span class="mut" id="pm"></span></div>
+                        <div class="seg" role="group" aria-label="Mode"><button id="mA"
+                                data-s='{"mode":"auto"}'>Otomatis</button><button id="mM"
+                                data-s='{"mode":"manual"}'>Manual</button></div>
+                    </div>
+                    <div class="row"><button class="pri" id="pNow" data-s='{"pump_now":1}'>Siram
+                            sekarang</button><button id="pStop" data-s='{"pump_stop":1}'>Stop pompa</button></div>
+                    <hr>
+                    <div class="sec">Batas otomatis</div>
+                    <div class="row"><label>Siram jika tanah di bawah (%)<input id="smin" type="number" min="0"
+                                max="100"></label><label>Lama siram (detik, maks 30)<input id="psec" type="number"
+                                min="1" max="30"></label><button id="svP">Simpan</button></div>
+                </div>
+                <div class="card ctl" id="fancard">
+                    <div class="head">
+                        <div><span class="mut">Kipas</span><b id="fn">--</b><span class="mut" id="fm"></span></div>
+                        <button id="fb">Nyalakan kipas</button>
+                    </div>
+                    <p class="hint" id="fh"></p>
+                    <hr>
+                    <div class="sec">Batas otomatis</div>
+                    <div class="row"><label>Kipas nyala jika suhu di atas (°C)<input id="tmax" type="number" min="0"
+                                max="60"></label><button id="svF">Simpan</button></div>
+                </div>
+            </div>
+
+            <h2>Aktivitas terakhir</h2>
+            <div class="card">
+                <ul class="logl" id="log"></ul>
+            </div>
+            <h2>Perangkat yang digunakan</h2>
+            <div class="card" id="devs"></div>
+        </section>
+
+        <section class="tab" id="tanah">
+            <h2>Detail kelembapan tanah</h2>{{ mc('soil','Kelembapan tanah','%',none,true) }}
+            <div class="card">
+                <div class="st"><span>Nilai mentah ADS1115 <b id="raw">--</b></span><span>Batas siram <b
+                            id="thr">--</b>%</span></div>
+                <div class="lg"><span class="good"><i></i>Baik: di atas batas + 15%</span><span class="warn"><i></i>Agak
+                        buruk: mendekati batas atau terlalu basah</span><span class="bad"><i></i>Buruk: di bawah batas
+                        siram</span></div>
+            </div>
+        </section>
+
+        <section class="tab" id="udara">
+            <h2>Detail suhu dan kelembapan udara</h2>
+            <div class="grid">{{ mc('temp','Suhu udara','°C',none,true) }}{{ mc('hum','Kelembapan udara','%',none,true)
+                }}</div>
+            <div class="card">
+                <div class="lg"><span class="good"><i></i>Suhu baik: 22-30 °C</span><span class="warn"><i></i>Agak
+                        buruk: 18-22 atau 30-35 °C</span><span class="bad"><i></i>Buruk: di luar 18-35 °C</span></div>
+                <div class="lg"><span class="good"><i></i>Lembap baik: 50-80%</span><span class="warn"><i></i>Agak
+                        buruk: 40-50 atau 80-90%</span><span class="bad"><i></i>Buruk: di luar 40-90%</span></div>
+            </div>
+        </section>
+    </main>
+    <script>
+        const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+        const M = { soil: { r: [0, 100] }, temp: { r: [15, 45] }, hum: { r: [0, 100] } }, LB = [['Baik', 'good'], ['Agak buruk', 'warn'], ['Buruk', 'bad']];
+        let S = null, init = false;
+        function lvl(k, v, s) {
+            if (v == null) return 1;
+            if (k == 'soil') return v < s.soil_min ? 2 : (v < s.soil_min + 15 || v > 85) ? 1 : 0;
+            if (k == 'temp') return (v > 35 || v < 18) ? 2 : (v > 30 || v < 22) ? 1 : 0; return (v < 40 || v > 90) ? 2 : (v < 50 || v > 80) ? 1 : 0
+        }
+        function draw(cv, h, k, col, thr) {
+            const w = cv.clientWidth, ht = cv.clientHeight; if (!w) return; const r = devicePixelRatio || 1; cv.width = w * r; cv.height = ht * r;
+            const x = cv.getContext('2d'); x.scale(r, r); const [lo, hi] = M[k].r, pl = 30, pb = 16, W = w - pl - 6, H = ht - pb - 8, Y = v => 8 + H - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * H;
+            x.font = '11px Poppins,sans-serif'; x.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, y = Y(v); x.strokeStyle = css('--line'); x.beginPath(); x.moveTo(pl, y); x.lineTo(w - 6, y); x.stroke(); x.fillStyle = css('--mut'); x.fillText(Math.round(v), 0, y + 4) }
+            const d = h.filter(q => q[k] != null); if (d.length < 2) return; const X = i => pl + i / (d.length - 1) * W;
+            x.fillStyle = css('--mut'); x.fillText(d[0].t, pl, ht - 2); x.textAlign = 'right'; x.fillText(d[d.length - 1].t, w - 6, ht - 2); x.textAlign = 'left';
+            if (thr != null) { x.setLineDash([5, 5]); x.strokeStyle = css('--warn'); x.beginPath(); x.moveTo(pl, Y(thr)); x.lineTo(w - 6, Y(thr)); x.stroke(); x.setLineDash([]) }
+            x.beginPath(); d.forEach((q, i) => i ? x.lineTo(X(i), Y(q[k])) : x.moveTo(X(i), Y(q[k]))); x.strokeStyle = col; x.lineWidth = 2.4; x.lineJoin = 'round'; x.stroke();
+            x.lineTo(X(d.length - 1), Y(lo)); x.lineTo(X(0), Y(lo)); const g = x.createLinearGradient(0, 0, 0, ht); g.addColorStop(0, col + '55'); g.addColorStop(1, col + '00'); x.fillStyle = g; x.fill();
+            x.beginPath(); x.arc(X(d.length - 1), Y(d[d.length - 1][k]), 4, 0, 7); x.fillStyle = col; x.fill()
+        }
+        const pill = (t, c) => `<i class="pill ${c}">${t}</i>`;
+        const logCls = m => /kering|tinggi|dihentikan/i.test(m) ? 'warn' : /nyala|menyiram/i.test(m) ? 'good' : '';
+        function render() {
+            if (!S) return; const s = S, h = s.history, V = { soil: s.soil, temp: s.temp, hum: s.hum }, lv = {};
+            for (const k in V) lv[k] = lvl(k, V[k], s);
+            $$('.m').forEach(c => {
+                const k = c.dataset.k, l = lv[k], col = css('--' + LB[l][1]); c.querySelector('.val b').textContent = V[k] ?? '--';
+                const p = c.querySelector('.pill'); p.textContent = LB[l][0]; p.className = 'pill ' + LB[l][1];
+                const a = h.map(d => d[k]).filter(v => v != null); if (a.length) c.querySelector('.st').innerHTML = `<span>Min <b>${Math.min(...a)}</b></span><span>Maks <b>${Math.max(...a)}</b></span><span>Rata-rata <b>${(a.reduce((m, n) => m + n, 0) / a.length).toFixed(1)}</b></span>`;
+                draw(c.querySelector('canvas'), h, k, col, k == 'soil' ? s.soil_min : null)
+            });
+            const w = Math.max(...Object.values(lv)), hero = $('#hero'); hero.className = 'card hero ' + LB[lv.soil][1];
+            $('#rg').style.strokeDashoffset = 402.1 * (1 - s.soil / 100); $('#rv').textContent = s.soil;
+            $('#ov').textContent = ['Semua kondisi baik', 'Ada kondisi yang perlu diperhatikan', 'Ada kondisi buruk, segera cek'][w];
+            $('#sub').textContent = s.soil < s.soil_min ? 'Tanah kering, penyiraman diperlukan.' : 'Tanah masih cukup lembap.';
+            $('#cT').textContent = s.temp != null ? s.temp + ' °C' : '--'; $('#cH').textContent = s.hum != null ? s.hum + ' %' : '--'; $('#cM').textContent = s.mode == 'auto' ? 'Otomatis' : 'Manual';
+            /* pompa */
+            $('#pp').textContent = s.pump ? 'Menyiram' : 'Siaga'; $('#pm').textContent = 'Mode ' + (s.mode == 'auto' ? 'otomatis' : 'manual');
+            $('#mA').className = s.mode == 'auto' ? 'on' : ''; $('#mM').className = s.mode == 'manual' ? 'on' : '';
+            $('#pNow').disabled = s.pump; $('#pStop').disabled = !s.pump;
+            /* kipas */
+            const fe = s.fan_enabled;
+            $('#fn').textContent = fe ? (s.fan ? 'Nyala' : 'Mati') : 'Belum terpasang'; $('#fm').textContent = fe ? 'Aktif jika suhu tinggi' : 'Akan dipasang nanti';
+            $('#fb').textContent = s.fan ? 'Matikan kipas' : 'Nyalakan kipas'; $('#fb').disabled = !fe || s.mode != 'manual';
+            $('#tmax').disabled = !fe; $('#svF').disabled = !fe;
+            $('#fh').textContent = !fe ? 'Kipas belum terpasang. Kontrol aktif setelah kipas dipasang (ENABLE_FAN=1).' : s.mode == 'manual' ? 'Mode manual: nyalakan dan matikan kipas lewat tombol di atas.' : 'Mode otomatis: kipas nyala sendiri saat suhu di atas batas. Ganti mode di kartu Pompa air.';
+            $('#raw').textContent = s.soil_raw; $('#thr').textContent = s.soil_min;
+            if (!init) { $('#smin').value = s.soil_min; $('#psec').value = s.pump_sec; $('#tmax').value = s.temp_max; init = true }
+            $('#log').innerHTML = s.log.map(l => `<li><span class="t">${l.slice(0, 8)}</span><i class="dot ${logCls(l.slice(9))}"></i><span>${l.slice(9)}</span></li>`).join('') || '<li class="mut">Belum ada aktivitas</li>';
+            const D = [['Raspberry Pi', 'Pengambil keputusan dan server web', 'Pusat kendali', pill(s.simulate ? 'Simulasi' : 'Aktif', 'good')],
+            ['ADS1115', 'ADC 16-bit pembaca sensor analog', 'I2C: SDA GPIO2, SCL GPIO3', pill(s.soil_raw != null ? 'Aktif' : 'Tidak terbaca', s.soil_raw != null ? 'good' : 'bad')],
+            ['Capacitive Soil Moisture v1.2', 'Mengukur kelembapan tanah', 'Kanal A0 ADS1115', pill(s.soil_raw != null ? 'Aktif' : 'Tidak terbaca', s.soil_raw != null ? 'good' : 'bad')],
+            ['DHT22', 'Mengukur suhu dan kelembapan udara', 'GPIO4', pill(s.temp != null ? 'Aktif' : 'Tidak terbaca', s.temp != null ? 'good' : 'bad')],
+            ['Pompa mini 5V', 'Penyiraman tanaman', 'GPIO17 lewat driver', pill(s.pump ? 'Menyiram' : 'Siaga', s.pump ? 'warn' : 'good')],
+            ['Mini fan 5V', 'Sirkulasi udara', 'GPIO27 lewat driver', s.fan_enabled ? pill(s.fan ? 'Nyala' : 'Siaga', 'good') : pill('Belum terpasang', 'warn')]];
+            $('#devs').innerHTML = D.map(d => `<div class="dev"><b>${d[0]}</b><span>${d[1]}</span><span>${d[2]}</span>${d[3]}</div>`).join('')
+        }
+        function poll() { fetch('/api/status').then(r => r.json()).then(s => { S = s; render() }) }
+        function send(b) { fetch('/api/control', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(poll) }
+        function saved(btn, b) { send(b); const t = btn.textContent; btn.textContent = 'Tersimpan'; setTimeout(() => btn.textContent = t, 1200) }
+        const val = id => $(id).value === '' ? undefined : $(id).value;
+        function route() {
+            const ids = $$('.tab').map(t => t.id); let id = (location.hash || '#dashboard').slice(1); if (!ids.includes(id)) id = 'dashboard';
+            $$('.tab').forEach(t => t.classList.toggle('on', t.id == id)); $$('nav a').forEach(a => a.classList.toggle('on', a.hash == '#' + id)); scrollTo(0, 0); render()
+        }
+        addEventListener('hashchange', route); addEventListener('resize', render);
+        document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) location.hash = b.dataset.go; if (b.dataset.s) send(JSON.parse(b.dataset.s)) });
+        $('#svP').onclick = e => saved(e.currentTarget, { soil_min: val('#smin'), pump_sec: val('#psec') });
+        $('#svF').onclick = e => saved(e.currentTarget, { temp_max: val('#tmax') });
+        $('#fb').onclick = () => send({ fan: !S.fan });
+        $('#th').onclick = () => { const t = document.documentElement.dataset.theme == 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('ss-theme', t); render() };
+        route(); poll(); setInterval(poll, 2000);
+    </script>
+</body>
+
+</html>

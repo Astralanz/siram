@@ -1,0 +1,5 @@
+# Khusus Raspberry Pi (setelah: sudo apt install libgpiod2)
+flask
+gpiozero
+adafruit-circuitpython-dht
+adafruit-circuitpython-ads1x15
